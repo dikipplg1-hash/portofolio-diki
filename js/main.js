@@ -190,30 +190,21 @@ async function ambilRepo() {
             item.appendChild(tautan);
             daftarRepo.appendChild(item);
         });
-        statusRepo.textContent = `${repos.length} repositori yang
-terakhir diperbarui:`;
+        statusRepo.textContent = `${repos.length} repositori yangterakhir diperbarui:`;
     } catch (error) {
         statusRepo.textContent = "Maaf, daftar repositori gagal dimuat.Periksa username atau coba lagi nanti.";
         console.error(error);
     }
 }
 
-{
- const daftar repositori=document.querySelector("#status-repo");
- if () {
-    .addEventListener("click", () => {
-          document.body.classList.toggle("");
+ const tombolRepo = document.querySelector("#tombol-repo");
 
+tombolRepo.addEventListener("click", () => {
+  const tersembunyi = daftarRepo.style.display === "none";
 
-           if (document.body.classList.contains("sembunyikan")) {
-            tombolrepo.textContent = "munculkan";
-        } else {
-            tombolTema.textContent = "sembunyikan";
-        }
-    });
-}
-
-
-
- }
-
+  daftarRepo.style.display = tersembunyi ? "" : "none";
+  statusRepo.style.display = tersembunyi ? "" : "none";
+  tombolRepo.textContent = tersembunyi
+    ? "Sembunyikan Repositori"
+    : "Munculkan Repositori";
+});
